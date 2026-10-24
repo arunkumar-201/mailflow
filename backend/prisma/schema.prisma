@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Campaign {
+  id             String         @id @default(cuid())
+  ownerId        String?
+  subject        String
+  body           String
+  startAt        DateTime
+  delaySeconds   Int
+  hourlyLimit    Int
+  createdAt      DateTime       @default(now())
+  idempotencyKey String?        @unique
+  status         CampaignStatus @default(ACTIVE)
+  emails         Email[]
+
+  @@index([ownerId])
+}
+
+model Email {
+  id           String      @id @default(cuid())
+  campaignId   String
+  recipient    String
+  senderId     String?
+  scheduledAt  DateTime
+  sentAt       DateTime?
+  status       EmailStatus @default(SCHEDULED)
+  jobId        String?     @unique
+  attempts     Int         @default(0)
+  errorMessage String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @default(now()) @updatedAt
+  campaign     Campaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, recipient])
+  @@index([status, scheduledAt])
+}
+
+enum EmailStatus {
+  SCHEDULED
+  PROCESSING
+  SENT
+  FAILED
+}
+
+enum CampaignStatus {
+  ACTIVE
+  PAUSED
+  CANCELLED
+}
