@@ -1,7 +1,7 @@
 
 import "dotenv/config";
 import { DelayedError, Job, Worker } from "bullmq";
-import { PrismaClient } from "./generated/prisma/client";
+import { PrismaClient } from "@prisma/client";
 import { emailQueueConnection } from "./queues/email.queue";
 import { emailQueue } from "./queues/email.queue";
 import { getSender } from "./services/smtp.service";
