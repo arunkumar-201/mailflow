@@ -4,7 +4,7 @@ MailFlow is a full-stack email scheduler and dashboard built for the ReachInbox 
 
 | | |
 |---|---|
-| **Frontend** | https://mailflow-xi.vercel.app |
+| **Frontend** | https://mailflow-xi.vercel.app/?utm_source=chatgpt.com |
 | **Backend API** | https://mailflow-sem9.onrender.com |
 | **Health check** | https://mailflow-sem9.onrender.com/api/health |
 
