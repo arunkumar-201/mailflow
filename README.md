@@ -7,7 +7,6 @@ MailFlow is a full-stack email scheduler and dashboard built for the ReachInbox 
 | **Frontend** | https://mailflow-xi.vercel.app |
 | **Backend API** | https://mailflow-sem9.onrender.com |
 | **Health check** | https://mailflow-sem9.onrender.com/api/health |
-| **Demo video** | [Add your demo video link here] |
 
 The backend runs on Render's free tier, which can sleep when idle, so the first request after a quiet period may take a while.
 
